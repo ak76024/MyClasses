@@ -1,0 +1,62 @@
+<style>
+    .loader {
+      display: none;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #3498db;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      animation: spin 1s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .fade-in{
+      animation: fadeIn 1.2s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .fade-out{
+      animation: fadeOut 1.2s;
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    .loader {
+      display: none;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #3498db;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      animation: spin 1s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+</style>
+<div class="fixed top-10 right-10 hidden bg-blue-600 text-white font-extrabold rounded-lg tracking-widest p-6 py-2 shadow-lg shadow-[#444444]" id="infoMsg"></div>
+<div class="fixed top-10 right-10 hidden bg-green-600 text-white font-extrabold rounded-lg tracking-widest p-6 py-2 shadow-lg shadow-[#00a100]" id="sucMsg"></div>
+<div class="fixed top-10 right-10 hidden bg-red-600 text-white font-extrabold rounded-lg tracking-widest p-6 py-2 shadow-lg shadow-[#a10000]" id="errMsg"></div>
+<script>
+    function showMessage(type, message) {
+      const msgBox = type === 'suc' ? document.getElementById('sucMsg') : type === 'err' ? document.getElementById('errMsg') : document.getElementById('infoMsg');
+      msgBox.textContent = message;
+      msgBox.classList.remove('hidden', 'fade-out');
+      msgBox.classList.add('fade-in');
+      setTimeout(() => {
+        msgBox.classList.remove('fade-in');
+        msgBox.classList.add('fade-out');
+        setTimeout(() => {
+          msgBox.classList.add('hidden');
+        }, 1100);
+      }, 4000);
+    }
+</script>
